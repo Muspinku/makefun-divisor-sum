@@ -2,8 +2,12 @@ import os,math
 P=[2]
 for i in range(3,1000,2):
  if all(i%p for p in P if p*p<=i):P.append(i)
-C={}
+C={};PC={}
 def isp(n):
+ v=PC.get(n)
+ if v is not None:return v
+ r=_isp(n);PC[n]=r;return r
+def _isp(n):
  for p in P[:12]:
   if n%p==0:return n==p
  d=n-1;s=0
